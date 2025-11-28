@@ -1,0 +1,552 @@
+/* --- VARIASI WARNA BERDASARKAN IPNU/IPPNU --- */
+:root {
+    --color-primary: #00773A; /* Hijau NU */
+    --color-secondary: #00A651; /* Hijau Muda */
+    --color-background: #0d1e1f; /* Biru Kehijauan gelap (Dark Teal/Background) */
+    --color-dark-card: #153235; /* Warna card gelap */
+    --color-text-light: #e0f2f1; /* Putih Kehijauan */
+    --color-text-accent: #38c29e; /* Hijau Neon Accent */
+    --radius-large: 20px;
+    --input-background: #10282b;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-text-light);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    width: 90%;
+    max-width: 1400px; /* Ukuran desktop */
+    padding: 20px;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 20px;
+}
+
+/* --- BASE CARD STYLES --- */
+.card {
+    background: var(--color-dark-card);
+    border-radius: var(--radius-large);
+    padding: 20px;
+    box-shadow: 
+        10px 10px 20px rgba(0, 0, 0, 0.5),
+        -5px -5px 10px rgba(21, 50, 53, 0.1);
+    margin-bottom: 20px;
+    position: relative;
+    border: 1px solid rgba(0, 119, 58, 0.2);
+}
+
+/* --- LAYOUT UTAMA --- */
+.main-content {
+    display: grid;
+    grid-template-columns: 1.5fr 2fr;
+    grid-template-rows: auto auto 1fr;
+    gap: 30px;
+    grid-template-areas:
+        "left-panel right-panel"
+        "bottom-section bottom-section";
+}
+.left-panel { grid-area: left-panel; }
+.right-panel { grid-area: right-panel; }
+.bottom-section { 
+    grid-area: bottom-section; 
+    display: flex;
+    gap: 30px;
+}
+
+/* --- HEADER & FOOTER --- */
+.header, .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+}
+.menu-bar, .footer {
+    background: var(--color-dark-card);
+    border-radius: 50px;
+    padding: 10px 20px;
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.3);
+}
+.menu-bar span { margin-right: 20px; cursor: pointer; font-size: 0.9em; color: #99a8a8; }
+.menu-bar .active { color: var(--color-text-light); font-weight: bold; }
+.user-info { display: flex; align-items: center; }
+.initials {
+    background: var(--color-primary); border-radius: 50%; width: 30px; height: 30px;
+    display: flex; justify-content: center; align-items: center; font-size: 0.8em; font-weight: bold; margin-right: 10px;
+}
+
+/* --- LEFT PANEL STYLES --- */
+.main-title-card {
+    background: var(--color-secondary);
+    color: var(--color-background);
+    padding: 30px 20px;
+    text-align: center;
+}
+.label-atas { font-size: 0.8em; font-weight: bold; color: rgba(13, 30, 31, 0.7); }
+.main-title { font-size: 3em; font-weight: 900; line-height: 1em; margin-top: 5px; }
+.sub-title { font-size: 1.5em; font-weight: bold; color: var(--color-dark-card); margin-top: -5px; }
+
+.dark-card-accent {
+    background: var(--color-dark-card);
+    padding: 25px;
+}
+.dark-card-accent h2 {
+    color: var(--color-text-accent);
+    font-size: 1.3em;
+    border-bottom: 1px solid var(--color-text-accent);
+    padding-bottom: 8px;
+}
+.detail-label {
+    font-size: 0.8em;
+    color: #99a8a8;
+    margin-bottom: -5px;
+    margin-top: 10px;
+}
+.detail-value {
+    font-weight: bold;
+    font-size: 1.1em;
+    margin-top: 0;
+}
+.link-contact {
+    margin-top: 15px;
+    font-size: 0.9em;
+    color: var(--color-text-accent);
+    cursor: pointer;
+}
+
+.dark-card-ht {
+    background: var(--color-primary);
+    text-align: center;
+    padding: 25px;
+}
+.dark-card-ht .label-atas {
+    color: white;
+    opacity: 0.8;
+}
+.dark-card-ht .price {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: white;
+}
+.dark-card-ht .external {
+    margin-left: 15px;
+    color: var(--color-secondary);
+}
+
+/* --- RIGHT PANEL STYLES --- */
+.collaboration-title {
+    float: left; font-size: 1.2em; font-weight: bold; margin-top: 10px; margin-right: 20px;
+    color: var(--color-text-accent);
+}
+.get-started-btn {
+    float: right; background: var(--color-text-accent); color: var(--color-background); border: none;
+    padding: 10px 20px; border-radius: 50px; font-weight: bold; cursor: pointer;
+    box-shadow: 3px 3px 5px rgba(0, 0, 0, 0.5); margin-top: 5px;
+}
+
+.info-card-top, .info-card-mid {
+    clear: both;
+    margin-top: 30px;
+    padding: 30px;
+}
+.info-card-mid {
+    background: var(--color-primary);
+    color: white;
+}
+
+/* Styling LI di dalam Info Card Mid (Persyaratan Umum) */
+.info-card-mid ul li {
+    margin-bottom: 10px;
+    font-size: 0.95em;
+    padding: 5px 10px;
+    border-radius: 8px;
+    transition: all 0.2s ease-in-out;
+}
+
+/* Efek Hover pada Daftar Persyaratan Umum */
+.info-card-mid ul li:hover {
+    background-color: rgba(0, 0, 0, 0.1); /* Latar belakang semi-transparan (Gelap) */
+    transform: scale(1.02); /* Sedikit membesar */
+    cursor: pointer;
+}
+
+/* Ubah warna Ikon di dalam Daftar Persyaratan Umum saat hover */
+.info-card-mid ul li:hover i {
+    color: var(--color-text-light); /* Ikon tetap putih (karena kartu sudah putih) */
+}
+
+/* Pastikan warna ikon normal di sini (kartu info mid berwarna putih/inherit) */
+.info-card-mid i {
+    color: var(--color-secondary); /* Ikon berwarna Hijau Muda */
+    margin-right: 10px;
+    transition: color 0.2s;
+}
+.card-header h2 {
+    margin-top: 0;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+    padding-bottom: 10px;
+    font-size: 1.5em;
+    color: inherit; /* Warisi warna dari card */
+}
+
+.info-card-top ul, .difference-card ul {
+    list-style: none;
+    padding: 0;
+}
+.info-card-top li, .difference-card li {
+    margin-bottom: 8px;
+    font-size: 0.95em;
+}
+.info-card-top i, .difference-card i {
+    color: var(--color-text-accent);
+    margin-right: 10px;
+}
+
+/* Styling LI di dalam Difference Card (Perlengkapan) */
+.difference-card ul li {
+    margin-bottom: 12px;
+    font-size: 0.95em;
+    padding: 5px 10px; /* Tambahkan padding agar ada ruang untuk efek hover */
+    border-radius: 8px; /* Tambahkan radius */
+    transition: all 0.2s ease-in-out; /* Transisi Halus */
+    
+    /* Pastikan warna teks normal di sini */
+    color: var(--color-text-light); 
+}
+
+/* Efek Hover pada Daftar Perlengkapan */
+.difference-card ul li:hover {
+    background-color: rgba(0, 119, 58, 0.2); /* Latar belakang semi-transparan (Hijau NU) */
+    transform: translateX(5px); /* Geser sedikit ke kanan */
+    cursor: pointer;
+}
+
+/* Ubah warna Ikon di dalam Daftar Perlengkapan saat hover */
+.difference-card ul li:hover i {
+    color: var(--color-text-light); /* Ikon berubah menjadi putih */
+}
+
+/* Pastikan warna ikon normal di sini (kode ini sudah ada) */
+.difference-card i {
+    color: var(--color-primary);
+    margin-right: 10px;
+    transition: color 0.2s; /* Tambahkan transisi pada warna ikon */
+}
+
+/* --- Sub-list Biaya Administrasi --- */
+.sub-list {
+    list-style: none;
+    padding-left: 15px;
+    margin-top: 5px;
+    margin-bottom: 0;
+}
+
+.sub-list li {
+    font-size: 0.9em;
+    margin-bottom: 3px;
+    color: var(--color-text-accent);
+}
+
+.facility-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 15px;
+    font-size: 0.9em;
+}
+.facility-grid span i {
+    color: var(--color-secondary);
+    margin-right: 8px;
+}
+
+.next-icon {
+    position: absolute; bottom: 15px; right: 15px; background: var(--color-text-accent);
+    color: var(--color-background); padding: 8px; border-radius: 50%; font-size: 0.8em; cursor: pointer;
+}
+.scroll-down-icon {
+    text-align: center; margin: 20px auto; font-size: 0.8em; color: var(--color-text-accent);
+}
+
+/* --- BOTTOM SECTION (PERLENGKAPAN & FORMULIR) --- */
+.difference-card {
+    flex: 1 1 35%;
+    min-width: 300px;
+    padding: 30px;
+    background: var(--color-dark-card);
+}
+.difference-card .card-header h2 {
+    color: var(--color-primary);
+}
+.difference-card i {
+    color: var(--color-primary);
+}
+
+.form-card {
+    flex: 1 1 60%;
+    min-width: 400px;
+    padding: 30px;
+    background: var(--color-dark-card);
+}
+.sub-form {
+    color: #99a8a8;
+    margin-top: -10px;
+    font-size: 0.9em;
+}
+
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; margin-bottom: 5px; font-size: 0.9em; color: var(--color-text-light); }
+
+.form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    padding: 12px;
+    background: var(--input-background);
+    color: var(--color-text-light);
+    border: none;
+    border-radius: 10px;
+    box-sizing: border-box;
+    box-shadow: inset 3px 3px 6px rgba(0, 0, 0, 0.6), inset -3px -3px 6px rgba(21, 50, 53, 0.1);
+    outline: none;
+    transition: all 0.3s;
+}
+
+.form-group select option {
+    background: var(--color-dark-card);
+}
+
+.form-group-flex {
+    display: flex; gap: 20px; margin-bottom: 15px;
+}
+.form-group-half { flex: 1; }
+
+
+/* --- Gaya Baru untuk Checkbox & Divider --- */
+
+.form-divider {
+    border: 0;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.15);
+    margin: 25px 0;
+}
+
+.form-card h3 {
+    /* Gaya untuk judul kecil di dalam form (Konfirmasi Berkas) */
+    color: var(--color-text-accent); 
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-top: 15px;
+    margin-bottom: 15px;
+    font-size: 1.1em;
+}
+
+.form-group-checkbox {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+}
+
+.form-group-checkbox input[type="checkbox"] {
+    /* Styling Checkbox */
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+    cursor: pointer;
+    box-shadow: none; /* Hilangkan bayangan Neomorphism pada kotak checkbox */
+    accent-color: var(--color-primary); /* Mengubah warna kotak centang */
+    border-radius: 5px;
+}
+
+.form-group-checkbox label {
+    font-size: 0.9em;
+    cursor: pointer;
+}
+/* --- Akhir Gaya Baru Checkbox --- */
+
+
+.btn-submit {
+    background: var(--color-primary);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    box-shadow: 3px 3px 5px rgba(0, 0, 0, 0.5);
+    transition: all 0.2s;
+    float: right;
+    margin-top: 15px;
+}
+.btn-submit:hover { background: var(--color-secondary); }
+/* Tambahkan kode ini di sini: */
+
+/* Animasi untuk Tombol Submit saat Diklik (Teknik Ditekan) */
+.btn-submit:active {
+    background: var(--color-text-accent); /* Mengubah latar belakang menjadi Hijau Neon/Accent */
+    color: var(--color-background);      /* Mengubah teks menjadi warna gelap */
+    
+    /* Efek visual "Ditekan" (Neumorphism) */
+    transform: scale(0.97); /* Menyusut 3% */
+    box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.7); /* Bayangan rata ke dalam */
+}
+
+/* --- STACKED CARD EFFECT --- */
+/* --- STACKED CARD EFFECT --- */
+.card-stacked-a::before {
+    content: ''; position: absolute; top: 5px; left: 5px; right: 5px; bottom: 5px;
+    background: var(--color-primary); border-radius: var(--radius-large); z-index: -1; opacity: 0.5;
+}
+
+.card-stacked-b::before {
+    content: ''; position: absolute; top: -10px; left: -10px; width: 100%; height: 100%;
+    background: var(--color-secondary); border-radius: var(--radius-large); z-index: -1; opacity: 0.3;
+}
+
+.card-stacked-c::before {
+    content: ''; position: absolute; bottom: -5px; right: -5px; width: 100%; height: 100%;
+    background: var(--color-primary); border-radius: var(--radius-large); z-index: -1; opacity: 0.4;
+}
+
+.card-stacked-d::before {
+    content: ''; position: absolute; top: 5px; left: 5px; width: 100%; height: 100%;
+    background: var(--color-secondary); border-radius: var(--radius-large); z-index: -1; opacity: 0.3;
+}
+
+/* Gaya untuk input saat sedang aktif/difokuskan */
+.form-group input:focus, 
+.form-group select:focus, 
+.form-group textarea:focus {
+    /* Mengurangi bayangan Neumorphism agar terlihat lebih datar */
+    box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.7), 
+                inset -1px -1px 2px rgba(21, 50, 53, 0.05);
+    /* Sedikit melebarkan border */
+    border: 1px solid var(--color-text-accent); 
+}
+
+/* Gaya untuk input saat mouse diarahkan (hover) */
+.form-group input:hover, 
+.form-group select:hover, 
+.form-group textarea:hover {
+    background: #123034; /* Sedikit lebih gelap dari input-background */
+}
+
+/* Gaya awal untuk elemen yang akan di-animasi (tersembunyi) */
+.animated-card {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+
+
+/* Contoh: Menu Bar (jika ingin di-hover) */
+.menu-bar:hover {
+    transform: translateY(-3px);
+    box-shadow: 8px 8px 15px rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+}
+
+/* Pastikan Menu Bar juga memiliki transisi */
+.menu-bar, .footer {
+    /* ... kode lainnya ... */
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease-out; /* Tambahkan ini jika belum ada */
+}
+
+/* Kelas Hover untuk Kartu yang Boleh Bergerak/Terangkat */
+.card-liftable:hover {
+    transform: translateY(-5px); /* Ini yang membuat dia bergerak */
+    cursor: pointer;
+    box-shadow: 
+        15px 15px 30px rgba(0, 0, 0, 0.7), 
+        -8px -8px 15px rgba(21, 50, 53, 0.15); 
+}
+
+/* Efek Hover untuk Kartu yang Statis (Non-Liftable) */
+
+/* 1. Targetkan Judul & Header (misalnya: "FORMULIR PENDAFTARAN", "Perlengkapan") */
+.form-card:hover h2, 
+.form-card:hover h3,
+.difference-card:hover h2,
+.difference-card:hover h3 {
+    /* Judul berubah menjadi warna aksen Neon */
+    color: var(--color-text-accent);
+    transition: color 0.3s;
+}
+
+/* 2. Targetkan Label di Form */
+.form-card:hover .form-group label {
+    /* Label input menjadi putih terang */
+    color: var(--color-text-light); 
+    font-weight: bold;
+    transition: color 0.3s, font-weight 0.3s;
+}
+
+/* 3. Targetkan Poin-Poin di Daftar Perlengkapan (Jika belum diatur) */
+/* Ini akan mencerahkan ikon dan teks poin */
+.difference-card:hover ul li {
+    color: var(--color-text-light); 
+    transition: color 0.3s;
+}
+.difference-card:hover ul li i {
+    color: var(--color-text-accent);
+    transition: color 0.3s;
+}
+
+/* Kunci Warna Latar Belakang Kartu DETAIL KEGIATAN */
+.info-card-top:hover {
+    background: var(--color-dark-card) !important; /* Paksa warna gelap tetap */
+    transform: none; /* Pastikan tidak ada pergerakan */
+    box-shadow: none; /* Hilangkan bayangan hover global jika ada */
+    cursor: default; /* Kursor kembali normal */
+}
+
+/* --- Animasi Teks pada Kartu DETAIL KEGIATAN (info-card-top) --- */
+
+/* 1. Judul "Persyaratan Umum" & "Fasilitas" */
+.info-card-top:hover h2 {
+    /* Mengubah warna judul menjadi warna aksen Neon */
+    color: var(--color-text-accent); 
+    transition: color 0.3s;
+}
+
+/* 2. Poin-poin Daftar (LI) */
+.info-card-top:hover ul li {
+    /* Sedikit mencerahkan teks daftar */
+    color: var(--color-text-light);
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+/* 3. Ikon (centang) */
+.info-card-top:hover i {
+    /* Membuat ikon lebih menonjol */
+    color: var(--color-primary); /* Ubah ke Hijau NU */
+    transform: scale(1.1); /* Ikon sedikit membesar */
+    transition: all 0.3s;
+}
+
+/* Tambahkan ini ke makesta_styles.css, di bagian paling atas */
+html {
+    scroll-behavior: smooth; /* Membuat guliran halus */
+}
+
+/* Tambahkan ini ke makesta_styles.css */
+.scroll-down-icon {
+    text-align: center; 
+    margin: 20px auto; 
+    font-size: 0.8em; 
+    color: var(--color-text-accent);
+    
+    /* Tambahkan ini untuk memastikan tautan berada di atas elemen lain */
+    position: relative; 
+    z-index: 100; /* Nilai tinggi untuk memastikan ia tidak tertutupi */
+    cursor: pointer;
+}
